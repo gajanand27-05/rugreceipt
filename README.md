@@ -126,6 +126,13 @@ whole-word OFAC match as REJECT.
 - **Registration:** registered on the Telegraph contract (Ethereum Sepolia) on 30 Nov 2026 as miner **6257** for FRAUD_DETECTION_GENERAL, minimum price $0.01, 1 test-USDC bond: [registerMiner tx](https://sepolia.etherscan.io/tx/0xabe41a6d8df03f98a49ce67059df98961e166c4cebf08c7940b0874a55fad84b). Active on the node since 10:54 UTC. Evidence: `evidence/miner-registration-2026-11-30T10-42-19-877Z.json`.
 - **Disclosure:** the same team (Tripod) builds the RugReceipt app, runs this miner and contributes FRAUD_DETECTION evaluation rows, from the same wallet. RugReceipt does **not** route FRAUD_DETECTION_GENERAL through Telegraph to itself. Its honeypot row uses honeypot.is.
 
+## For agents: the check API
+
+`POST https://rugreceipt-rho.vercel.app/api/check` with `{"token": "0x…", "name": "<optional team name>"}` (add `"wash": true` to opt in to the wash-trading check).
+- Default: newline-delimited JSON, one `{"type":"row"}` line per check as it finishes, then `{"type":"done","id","report"}`.
+- `?format=json`: one JSON object, sent when the check ends: the same `done` message (with the full `report`), or `{"type":"error","message","charged"}`. For agent HTTP tools that can't read a stream.
+- `charged: false` on an error means nothing was paid. Saved reports: `/r/<id>` (page) and `/r/<id>/json`.
+
 ## Try it and tell us
 
 We want to know how it does on tokens we haven't tried. Run one check (or the free replay site), then
