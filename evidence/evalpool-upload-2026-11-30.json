@@ -1,0 +1,205 @@
+{
+  "what": "Telegraph eval-pool upload receipt: FRAUD_DETECTION_GENERAL (row text deliberately NOT published: half of each pool is a hidden test set)",
+  "uploaded_at": "2026-11-30T16-34-38-634Z",
+  "submitter": "0x7d4388962ed6bb057dcb975d8aaf1e3746a2afe7",
+  "endpoint": "POST https://devnode.telegraphprotocol.com/api/evalpool/submissions",
+  "body_sha256": "67947f69caf9557292f66d87f3d96c64ea25b9a1467d6d187651ddaf8562b121",
+  "rows": 22,
+  "mix": {
+    "established_no_tax_LOW": 12,
+    "established_small_tax_LOW": 1,
+    "honeypot_FRAUD": 1,
+    "liquidity_pulled_LIKELY_FRAUD": 8
+  },
+  "provenance": {
+    "source_kinds": {
+      "onchain_evidence": 21,
+      "public_simulation": 1
+    },
+    "classes": {
+      "attested": 22
+    }
+  },
+  "disclosure": "Labels from public on-chain evidence (Etherscan) and honeypot.is; row text generated from templates written with Claude (AI); every row reviewed by the team before upload; the same team runs miner 6257 for this intent.",
+  "node_response": {
+    "intent_id": "FRAUD_DETECTION_GENERAL",
+    "submitter": "0x7d4388962ed6bb057dcb975d8aaf1e3746a2afe7",
+    "signed": true,
+    "received": 22,
+    "accepted": 22,
+    "duplicate": 0,
+    "rejected": 0,
+    "curated": 22,
+    "state_counts": {
+      "admitted": 22,
+      "eligible": 90
+    }
+  },
+  "readback_at": "2026-11-30T16:35:26.646Z",
+  "readback_rows": [
+    {
+      "row_hash": "35a92a6568ddc7e0e060f0dc9b180fc9b17c54436b477da24c0e36f4e590f456",
+      "case_id": "f128f9ca08a2a865b6b52c8564adf75b786d0bba0a46e1cbd7664c6323de5131",
+      "status": "admitted",
+      "reason_code": null,
+      "provenance_class": "attested"
+    },
+    {
+      "row_hash": "d44d14715719e18fb8467af768a3f496858fe08249a92133cd29c5a5f5f4ce10",
+      "case_id": "05dd6c31b877089b9e408d5cd7c5be8b5885e350c59629521efe66c90cd6f659",
+      "status": "admitted",
+      "reason_code": null,
+      "provenance_class": "attested"
+    },
+    {
+      "row_hash": "f12ac2a37dd2e9ca27d8eb142391ccef09b7b03b909aa76f93991798da7b9701",
+      "case_id": "62ecc71cefffdbd7843e65f146cdc2628cb80bbaa4566e41fdd1aee14f8befda",
+      "status": "admitted",
+      "reason_code": null,
+      "provenance_class": "attested"
+    },
+    {
+      "row_hash": "3dd525b0264de9a9ec86c174e56222c049747aabdc74bc2585cfdfddf1502ef5",
+      "case_id": "657530444d8d4b21f8a1fcd48be5ee9f6512ff994a0e73d36456667094fb2c03",
+      "status": "admitted",
+      "reason_code": null,
+      "provenance_class": "attested"
+    },
+    {
+      "row_hash": "bc5fcd9f56d185cece3535164cf3e83ccf644808e96313f73874bffdb50a370c",
+      "case_id": "f5b44c6bdf99c32f80efb5bea9f1c5ef36aff0bb0b745865035464683a085ff9",
+      "status": "admitted",
+      "reason_code": null,
+      "provenance_class": "attested"
+    },
+    {
+      "row_hash": "419e951c1054c7a5cd6d0b1e39b16d76dc42d884cdb3f6d45c8996698cc654f6",
+      "case_id": "6eedacb03ebd7075a887bc2f1ad2436f85407bf62ff48481a7fdea2172b6b2d6",
+      "status": "admitted",
+      "reason_code": null,
+      "provenance_class": "attested"
+    },
+    {
+      "row_hash": "85ad671107a3e30058f861979d4dcdecbf1eaa0aadf6fc28de5546bf59c0446b",
+      "case_id": "555f17335b23daece80f65f696f2f32cb0e24905e519453c92bb5954c84af6ee",
+      "status": "admitted",
+      "reason_code": null,
+      "provenance_class": "attested"
+    },
+    {
+      "row_hash": "3eead45058e6c1aea162dedc5e2e6b61d2b782ce66bd2a3af4f64a1cf1ad1312",
+      "case_id": "40ea725f359f7b100293fbc6bac65d34f20c61df9f8fc1f8a56c13562e2bc791",
+      "status": "admitted",
+      "reason_code": null,
+      "provenance_class": "attested"
+    },
+    {
+      "row_hash": "163fc803216a5ab4f35d186691dc39ded1ada3470e5779506cdce5c17df48af0",
+      "case_id": "d27e57702d75d5ceeb406d311ecdb3fee041fd20fb948d928e032bb243d438b8",
+      "status": "admitted",
+      "reason_code": null,
+      "provenance_class": "attested"
+    },
+    {
+      "row_hash": "27d1225f0fa0fc02f9db4d29af0dfdd18a518b30a44a21fe1286dd96c02c240e",
+      "case_id": "efa6b516b999f24b5caf29faa78853b19fb1a2605a68c5e8aba8a4eeab7a913f",
+      "status": "admitted",
+      "reason_code": null,
+      "provenance_class": "attested"
+    },
+    {
+      "row_hash": "ac48a499d4ee334586db7a799041e53a2df96c71a9b01dc8f50fcea4f4be63bd",
+      "case_id": "076d005d7f85a3b747d63273963b07df15b3f5ff572eaf376941eac38418f63f",
+      "status": "admitted",
+      "reason_code": null,
+      "provenance_class": "attested"
+    },
+    {
+      "row_hash": "cb9550d974a796403f8b36da171f795af356a36dbb35413610508198f27a06a2",
+      "case_id": "149b19ebc280dc41154030df70108b32f7c226dd8e5159cb767ce594af792775",
+      "status": "admitted",
+      "reason_code": null,
+      "provenance_class": "attested"
+    },
+    {
+      "row_hash": "51983d3fe4606deac1db34718f405180e8869f320ca8493f3802e9a4edbde161",
+      "case_id": "9397b314c461e989814620ad389bd9e3c9e6e88f78568947f2516a91eef4007e",
+      "status": "admitted",
+      "reason_code": null,
+      "provenance_class": "attested"
+    },
+    {
+      "row_hash": "a920f2967d660fe693dff33d43222d62181c5d1f1bf5ec12fe09546227739683",
+      "case_id": "d5d1412040971affe36a89b97c4850b89ba1abc5b2dd4e86f8e1e4cb15be04e1",
+      "status": "admitted",
+      "reason_code": null,
+      "provenance_class": "attested"
+    },
+    {
+      "row_hash": "150622c6db8458edb35e1d19e2b2c9dee312e02f926cf898d885ad9fa4bf8924",
+      "case_id": "1c46806724aca11118ff315bc42f7d81ef778fc62b43712fbbac6541ec08c226",
+      "status": "admitted",
+      "reason_code": null,
+      "provenance_class": "attested"
+    },
+    {
+      "row_hash": "757cf9f13586287b9305ddcebab56ec1fa9e4846f6ed0a6bb830944c3fa32829",
+      "case_id": "bbbcd9fc1bc50c4f0e906d48e04de21000a38fcb2a097db198ad59d1e281c47a",
+      "status": "admitted",
+      "reason_code": null,
+      "provenance_class": "attested"
+    },
+    {
+      "row_hash": "24978ebeea102b1aa5ea0f520b67a7f7eaea9777820edc00fa93b3247db5af31",
+      "case_id": "1e6638c77430faf6c5b70d0a7e10bb3d00799789c7978a3e436706b963ae2d86",
+      "status": "admitted",
+      "reason_code": null,
+      "provenance_class": "attested"
+    },
+    {
+      "row_hash": "5741d1cf3c708ed8f41620e33794246f69b84dbc44b358d2463d5f656e0bcee3",
+      "case_id": "8edfe27a175ca3e4c94c50ceb4148ea220f22776502358d6b4b0d8f640d8a789",
+      "status": "admitted",
+      "reason_code": null,
+      "provenance_class": "attested"
+    },
+    {
+      "row_hash": "9f8b657932418e718f2c345adf2c0f6914aae9e2cfb33e174ddcb0264aa1c0c9",
+      "case_id": "59d342c59db7d87a4bdc55dc1a8feb49a1f2d1330574f1ddec903010f3ee23cd",
+      "status": "admitted",
+      "reason_code": null,
+      "provenance_class": "attested"
+    },
+    {
+      "row_hash": "28a5ad2c987c946d0f49582a0b30091d7365ef6d8be714d2d8dcceeb2e551e5f",
+      "case_id": "8f8bad00a177e89983a1b8cbc8d2b88d86b96b4aef3491a8c8933ef9055c7ade",
+      "status": "admitted",
+      "reason_code": null,
+      "provenance_class": "attested"
+    },
+    {
+      "row_hash": "42a74567c9bafbdedca1e65f9114c98414ca668ab0c8df857f7bed1d9bd7c850",
+      "case_id": "7bb71c53a80637fad647674dc1eca471cedc9ba10fc2244d902d3571abca9e7d",
+      "status": "admitted",
+      "reason_code": null,
+      "provenance_class": "attested"
+    },
+    {
+      "row_hash": "e26b9045a5868f80a7ba85849aa4171025255f892d4ba3f1e662d505fd8d1568",
+      "case_id": "213cf3fb773452d9664b57a398233f369cb14afa4753309df9bff9cb8547a3de",
+      "status": "admitted",
+      "reason_code": null,
+      "provenance_class": "attested"
+    }
+  ],
+  "pool_after": {
+    "by_state": {
+      "admitted": 22,
+      "eligible": 90
+    },
+    "submitters": 2,
+    "eligible_submitters": 1,
+    "min_submitters": 3,
+    "current_epoch": 88
+  }
+}

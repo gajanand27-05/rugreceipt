@@ -126,6 +126,16 @@ whole-word OFAC match as REJECT.
 - **Registration:** registered on the Telegraph contract (Ethereum Sepolia) on 30 Nov 2026 as miner **6257** for FRAUD_DETECTION_GENERAL, minimum price $0.01, 1 test-USDC bond: [registerMiner tx](https://sepolia.etherscan.io/tx/0xabe41a6d8df03f98a49ce67059df98961e166c4cebf08c7940b0874a55fad84b). Active on the node since 10:54 UTC. Evidence: `evidence/miner-registration-2026-11-30T10-42-19-877Z.json`.
 - **Disclosure:** the same team (Tripod) builds the RugReceipt app, runs this miner and contributes FRAUD_DETECTION evaluation rows, from the same wallet. RugReceipt does **not** route FRAUD_DETECTION_GENERAL through Telegraph to itself. Its honeypot row uses honeypot.is.
 
+## Our evaluation data: FRAUD_DETECTION_GENERAL (30 Nov 2026)
+
+We uploaded 22 signed question/answer pairs to Telegraph's evaluation pool for FRAUD_DETECTION_GENERAL (the pool had 90 rows from 1 contributor; it needs 3 before its questions are used). All 22 were accepted, admitted and classed `attested`. Receipt (counts, body sha256, per-row status; no row text): [`evidence/evalpool-upload-2026-11-30.json`](evidence/evalpool-upload-2026-11-30.json).
+
+- **Mix:** 12 established tokens with no tax → `LOW 0.05` (never `LEGITIMATE`: no audit); 1 established token with a small disclosed tax → `LOW 0.10`; 1 honeypot → `FRAUD 0.95`; 8 tokens whose liquidity was pulled by the same wallet that added it, after other wallets had traded → `LIKELY_FRAUD 0.85`.
+- **Sources:** Etherscan (verified token pages; the removeLiquidity transaction for every liquidity-pull row, each re-checked on-chain), honeypot.is (taxes, holder sells), CoinGecko. Candidates came from Uniswap V2 `PairCreated`, `Mint`, `Burn` and `Swap` logs over 14 days. A token was dropped whenever two sources disagreed, never relabelled (e.g. MKR, and a token that honeypot.is calls a honeypot while our simulator sells it fine).
+- **Better/worse answers:** every better answer states only facts from its evidence, with the source named; the worse answers are plausible wrong verdicts (over-claiming "audited and safe", a confident false positive, or "it simulates cleanly, so it's safe" for a pulled pool), not our miner's output.
+- **Disclosure:** labels from public on-chain evidence (Etherscan) and honeypot.is; row text generated from templates written with Claude (AI); every row reviewed by the team before upload; the same team runs miner 6257 for this intent.
+- **Why the rows are not in this repo:** half of each pool is a hidden test set that only validators see. Publishing our questions and answers would let any miner, ours included, read the test answers.
+
 ## For agents: the check API
 
 `POST https://rugreceipt-rho.vercel.app/api/check` with `{"token": "0x…", "name": "<optional team name>"}` (add `"wash": true` to opt in to the wash-trading check).
