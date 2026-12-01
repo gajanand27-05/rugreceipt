@@ -118,7 +118,7 @@ whole-word OFAC match as REJECT.
 ### What the missions measure
 
 - **Cost per decision:** $0.03 (receipts only; +$0.01 with a name). Wash trading became opt-in on 28 Nov: it billed $0.01 per run for no usable answer.
-- **Latency:** 14-32 s per check on 19 Nov, measured while the wash check was still on by default (the paid rows run in parallel; each has a 45 s limit). Not re-measured since wash became opt-in. [TODO 1 Dec: replace with the video run's measured time]
+- **Latency:** about 11 s from click to verdict (PEPE, 1 Dec 2026, measured on the live site; each paid row took ~9.5 s, in parallel, 45 s limit each). With the opt-in wash check it was 14-32 s (19 Nov).
 - **False clearance rate on our fixtures:** 0 of 3: the 100%-sell-tax honeypot `0x5599…a1d` → REJECT, Macca → CAUTION, PEPE → LIST.
 - **Traceable evidence:** every billed row carries its receipt (and signal hash); every free row names its source. When no miner answers, the node may answer itself ("last resort", shown as miner `openai`, cost 0, no receipt): RugReceipt labels that row "node fallback, not billed" and never counts it as paid intelligence.
 
@@ -163,7 +163,7 @@ receipt hash, and what broke or looked wrong. Wrong verdicts are the most useful
 
 ```bash
 npm run ask -- '{"query":"Will London get rain in the next 24 hours?"}'           # any routed question, $0.01
-npm run check -- <token address> --name "Team or company name"                    # adds the sanctions check, about $0.05
+npm run check -- <token address> --name "Team or company name"                    # adds the sanctions check, about $0.04
 ```
 
 Before paying anything `npm run check` checks the token address, `EVM_PRIVATE_KEY`, the balance it pays from, and that
