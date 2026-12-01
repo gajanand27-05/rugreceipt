@@ -39,3 +39,25 @@ test("the miner code never touches the wallet key or the paid Telegraph client",
   }
   assert.match(readFileSync(new URL("../app/api/miner/fraud/route.js", import.meta.url), "utf8"), /minerCounter\(process\.env\)/);
 });
+
+// GET /api/miner/fraud: a browser-friendly page (judges click the link) and ?subject= runs the same check as POST.
+import { handleMinerGet } from "../lib/miner-handler.mjs";
+
+test("GET without a subject returns a readable usage page (miner id, intent, POST + curl, 3 example links), no simulation", async () => {
+  let called = false;
+  const r = await handleMinerGet(new URLSearchParams(""), { assess: async () => { called = true; return answer; } });
+  assert.equal(r.status, 200);
+  assert.equal(called, false);
+  assert.ok(r.html);
+  for (const s of ["6257", "FRAUD_DETECTION_GENERAL", "POST", "curl", "never routes"]) assert.ok(r.html.includes(s), s);
+  assert.equal((r.html.match(/href="\?subject=0x[0-9a-fA-F]{40}"/g) ?? []).length, 3);
+});
+test("GET ?subject= runs the same handler as POST: same assessment, same rate limit", async () => {
+  let got = null;
+  const r = await handleMinerGet(new URLSearchParams("subject=0xabc"), { assess: async (s) => { got = s; return answer; } });
+  assert.equal(r.status, 200);
+  assert.deepEqual(r.body, answer);
+  assert.equal(got, "0xabc");
+  const limited = await handleMinerGet(new URLSearchParams("subject=0xabc"), { assess: async () => answer, takeSlot: async () => ({ ok: false, message: "slow down" }) });
+  assert.equal(limited.status, 429);
+});
