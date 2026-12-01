@@ -7,17 +7,27 @@ the cost and a Telegraph receipt per paid row.
 
 Live (testnet): **https://rugreceipt-rho.vercel.app**
 
-Team Tripod (gajanand27-05, Likith2005-coder, Yashash4) · Telegraph Season II hackathon, Apps & Agents track,
-missions [#189 Exchange](https://github.com/telegraphprotocol/bounties/issues/189) and
-[#202 Web3 & DeFi](https://github.com/telegraphprotocol/bounties/issues/202).
-*Disclosure: this is a hackathon entry; the team may win a prize for it.*
+Team Tripod (gajanand27-05, Likith2005-coder, Yashash4) · Telegraph Season II hackathon, three tracks:
 
-> **Season II judges: 2-minute path**
+| Track | What | Where |
+|---|---|---|
+| Apps & Agents | RugReceipt: missions [#189 Exchange](https://github.com/telegraphprotocol/bounties/issues/189) and [#202 Web3 & DeFi](https://github.com/telegraphprotocol/bounties/issues/202) | this app, the [agent API](#for-agents-the-check-api) |
+| Miners / Providers | RugReceipt Honeypot Simulator, **miner 6257**, FRAUD_DETECTION_GENERAL | [section](#our-telegraph-miner-rugreceipt-honeypot-simulator-fraud_detection_general) |
+| Evaluators | 22 attested evaluation rows for FRAUD_DETECTION_GENERAL | [section](#our-evaluation-data-fraud_detection_general-30-nov-2026) |
+
+Everything runs on testnet (Ethereum Sepolia, test USDC, no real value); token data is read from Ethereum mainnet.
+*Disclosure: this is a hackathon entry; the team may win a prize for it. The same team builds the app, runs miner 6257 and contributed the evaluation rows, from one wallet (0x7D43…Afe7); the app never routes FRAUD_DETECTION_GENERAL to its own miner.*
+
+> **Season II judges: 3-minute path**
 > 1. Open https://rugreceipt-rho.vercel.app and check PEPE: `0x6982508145454Ce325dDbE47a25d4ec3d2311933`.
 > 2. Watch the rows arrive; each paid row shows the miner, the cost and a **receipt** link (Telegraph's delivery proof for that call).
 > 3. The verdict is at the top, with the reasons. The share link (`/r/<id>`) is the saved report.
 > 4. A failure case: check `0x7a250d5630B4cF539739dF2C5dAcb4c659F2488D` (a router, no pool). It stops before paying: "Nothing was charged."
 > 5. Verify a receipt yourself: [this delivery proof](https://devnode.telegraphprotocol.com/v1/blocks/18/deliveries/0x69b02c53216b910105e33ba82860ca21d0f2c87766cd0c01dfd7094fd26d2c13) (our first escrow call, CRYPTO_PRICE_USD, $0.01, epoch 18) returns the payer, the miner and a Merkle proof against the epoch's deliveries root.
+> 6. Agent API, one JSON object: `curl -s -X POST "https://rugreceipt-rho.vercel.app/api/check?format=json" -H "Content-Type: application/json" -d '{"token":"0x7a250d5630B4cF539739dF2C5dAcb4c659F2488D"}'` → `{"type":"error",…,"charged":false}` ($0).
+> 7. Our miner, free to call: `curl -s -X POST https://rugreceipt-rho.vercel.app/api/miner/fraud -H "Content-Type: application/json" -d '{"subject":"0x5599811ff441f045d64cad51ce4d74462faf7a1d"}'` → `FRAUD` 0.95 (a honeypot). On the node: https://devnode.telegraphprotocol.com/api/miners/6257 (active since 30 Nov).
+> 8. Our evaluation rows: [`evidence/evalpool-upload-2026-11-30.json`](evidence/evalpool-upload-2026-11-30.json) (22 accepted, attested), or live: https://devnode.telegraphprotocol.com/api/evalpool/submissions/mine?submitter=0x7D4388962ED6bb057DCB975d8aAf1e3746a2Afe7&intent_id=FRAUD_DETECTION_GENERAL
+> 9. Costs and limits: [Costs](#costs) and [Known limits](#known-limits).
 
 ## Telegraph intents used
 
@@ -33,7 +43,7 @@ Telegraph always picks the miner; RugReceipt never pins one. Every paid answer i
 | Sanctions (with `--name`) | `SANCTIONS_SCREENING_MATCH_GENERAL` | the team/company name as the query | `matched` | US Treasury OFAC SDN list (an OFAC match always means REJECT) |
 
 Free rows, labelled with their source: on-chain total supply (info only) and the honeypot.is sell simulation.
-No Telegraph intent covers honeypot/sell-tax detection (bounty #41 was closed as not planned), so that row is not Telegraph intelligence.
+That honeypot row is not Telegraph intelligence. Since 30 Nov our own miner 6257 answers honeypot questions under FRAUD_DETECTION_GENERAL, but the app does not route to it (no self-routing).
 
 ## Reproduce in 5 minutes
 
@@ -43,7 +53,7 @@ test token anyone can mint. Use a throwaway key only. Commands work in Git Bash,
 ```bash
 git clone https://github.com/gajanand27-05/rugreceipt && cd rugreceipt
 npm install
-npm test                 # offline, free: 132 tests (engine, payment rail, website)
+npm test                 # offline, free: 199 tests (engine, payment rail, website, miner)
 npm run wallet           # creates a throwaway wallet in .env, prints address + balances; send it ~0.01 Sepolia ETH
 npm run mint             # mints 10 test USDC to that wallet
 npm run deposit -- 1     # puts 1 test USDC into your Telegraph escrow (2 transactions; max 3)
@@ -108,7 +118,7 @@ whole-word OFAC match as REJECT.
 ### What the missions measure
 
 - **Cost per decision:** $0.03 (receipts only; +$0.01 with a name). Wash trading became opt-in on 28 Nov: it billed $0.01 per run for no usable answer.
-- **Latency:** about 20-40 s per check (the paid rows run in parallel; each has a 45 s limit).
+- **Latency:** 14-32 s per check on 19 Nov, measured while the wash check was still on by default (the paid rows run in parallel; each has a 45 s limit). Not re-measured since wash became opt-in. [TODO 1 Dec: replace with the video run's measured time]
 - **False clearance rate on our fixtures:** 0 of 3: the 100%-sell-tax honeypot `0x5599…a1d` → REJECT, Macca → CAUTION, PEPE → LIST.
 - **Traceable evidence:** every billed row carries its receipt (and signal hash); every free row names its source. When no miner answers, the node may answer itself ("last resort", shown as miner `openai`, cost 0, no receipt): RugReceipt labels that row "node fallback, not billed" and never counts it as paid intelligence.
 
