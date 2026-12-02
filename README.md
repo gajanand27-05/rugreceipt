@@ -53,7 +53,7 @@ test token anyone can mint. Use a throwaway key only. Commands work in Git Bash,
 ```bash
 git clone https://github.com/gajanand27-05/rugreceipt && cd rugreceipt
 npm install
-npm test                 # offline, free: 199 tests (engine, payment rail, website, miner)
+npm test                 # offline, free: 212 tests (engine, payment rail, website, miner)
 npm run wallet           # creates a throwaway wallet in .env, prints address + balances; send it ~0.01 Sepolia ETH
 npm run mint             # mints 10 test USDC to that wallet
 npm run deposit -- 1     # puts 1 test USDC into your Telegraph escrow (2 transactions; max 3)
